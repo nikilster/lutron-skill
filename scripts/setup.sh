@@ -3,8 +3,12 @@
 set -e
 
 BRIDGE_IP="${1:-}"
-VENV_DIR="${HOME}/.clawdbot/venvs/lutron"
-CREDS_DIR="${HOME}/.clawdbot/lutron"
+
+# Resolve paths relative to this script
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BASE_DIR="$(dirname "$SCRIPT_DIR")"
+CONFIG_DIR="${BASE_DIR}/config"
+VENV_DIR="${BASE_DIR}/venv"
 
 if [ -z "$BRIDGE_IP" ]; then
     echo "Usage: setup.sh <bridge_ip>"
@@ -17,7 +21,7 @@ echo "Bridge IP: $BRIDGE_IP"
 echo
 
 # Create directories
-mkdir -p "$CREDS_DIR"
+mkdir -p "$CONFIG_DIR"
 
 # Create/update venv
 if [ ! -d "$VENV_DIR" ]; then
@@ -40,17 +44,17 @@ from pylutron_caseta.pairing import async_pair
 
 async def pair():
     data = await async_pair('$BRIDGE_IP')
-    
-    with open('$CREDS_DIR/caseta-key.pem', 'w') as f:
+
+    with open('$CONFIG_DIR/caseta-key.pem', 'w') as f:
         f.write(data['key'])
-    with open('$CREDS_DIR/caseta-cert.pem', 'w') as f:
+    with open('$CONFIG_DIR/caseta-cert.pem', 'w') as f:
         f.write(data['cert'])
-    with open('$CREDS_DIR/caseta-ca.pem', 'w') as f:
+    with open('$CONFIG_DIR/caseta-ca.pem', 'w') as f:
         f.write(data['ca'])
-    with open('$CREDS_DIR/bridge.conf', 'w') as f:
+    with open('$CONFIG_DIR/bridge.conf', 'w') as f:
         f.write('$BRIDGE_IP')
-    
-    print("✓ Certificates saved to $CREDS_DIR")
+
+    print("✓ Certificates saved to $CONFIG_DIR")
     print("✓ Bridge IP saved")
 
 asyncio.run(pair())

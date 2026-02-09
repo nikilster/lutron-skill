@@ -22,10 +22,10 @@ Control Lutron Caseta smart lighting through the local LEAP protocol.
 ```
 
 This will:
-1. Create a Python venv at `~/.clawdbot/venvs/lutron`
+1. Create a Python venv in `{baseDir}/venv/`
 2. Install `pylutron-caseta`
 3. Start pairing — **press the button on the back of the bridge** when prompted
-4. Save certificates to `~/.clawdbot/lutron/`
+4. Save certificates to `{baseDir}/config/`
 
 Find the bridge IP in: Lutron app → Settings → Advanced → Integration → Network Settings
 
@@ -53,7 +53,7 @@ Find the bridge IP in: Lutron app → Settings → Advanced → Integration → 
 
 ## Configuration
 
-Credentials stored in `~/.clawdbot/lutron/`:
+Credentials stored in `{baseDir}/config/`:
 - `caseta-key.pem` - Private key
 - `caseta-cert.pem` - Client certificate  
 - `caseta-ca.pem` - CA certificate
